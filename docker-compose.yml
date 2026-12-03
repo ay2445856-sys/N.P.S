@@ -1,0 +1,17 @@
+services:
+  school-attendance:
+    build: .
+    container_name: school_attendance_app
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - HOST=0.0.0.0
+      - ENV=production
+      - SECRET_KEY=production-secret-key-replace-me-safely
+      - SETUP_KEY=school_master_setup_key_2026
+    volumes:
+      # Data persistence: SQLite database and daily backups are preserved on host
+      - ./instance:/app/instance
+      - ./backups:/app/backups
